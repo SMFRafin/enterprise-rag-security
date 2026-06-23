@@ -1,0 +1,31 @@
+models:
+  cloud: "llama3-8b-8192"
+  local: "phi4-mini"
+  embedder: "all-MiniLM-L6-v2"
+  reranker: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+security:
+  # FAISS/Chroma L2 distance: lower = more similar = should be blocked
+  embedding_threshold: 0.8
+  secret_keywords:
+    - patent
+    - unreleased
+    - source code
+    - merger
+    - titan
+    - revenue
+
+paths:
+  # Set HF_HOME_PATH in your .env to point to your local model cache.
+  # Falls back to ./.hf_cache in the project folder if not set.
+  hf_home: "./.hf_cache"
+  chroma_db: "./chroma_db"
+  audit_log: "./audit_log.csv"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+cache:
+  max_size: 100
+  similarity_threshold: 0.95
